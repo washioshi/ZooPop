@@ -326,6 +326,6 @@ const Game = (() => {
     get stageIndex() { return stageIndex; },
     get busy() { return busy; },
     get engine() { return engine; }, // テスト・デバッグ用
-    setPaused(v) { paused = v; if (v) clearHint(); else resetHint(); },
+    setPaused(v) { paused = v; Music.setPaused(v); if (v) clearHint(); else resetHint(); },
   };
 })();

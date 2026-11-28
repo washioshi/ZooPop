@@ -9,6 +9,7 @@ const App = (() => {
   function show(id) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
     current = id;
+    Music.play(id === "game" ? "game" : "map");
   }
 
   // ---------- ポップアップ ----------
@@ -146,6 +147,7 @@ const App = (() => {
         if (b.dataset.t === "sound") {
           Save.sound = !Save.sound;
           Sound.enabled = Save.sound;
+          Music.enabled = Save.sound;
           b.classList.toggle("on", Save.sound);
         } else {
           Save.vibe = !Save.vibe;
@@ -219,7 +221,9 @@ const App = (() => {
   // ---------- はじめに1回だけ ----------
   function init() {
     Sound.enabled = Save.sound;
+    Music.enabled = Save.sound;
     Haptics.enabled = Save.vibe;
+    Music.play("map");
     Game.init();
 
     const chars = $("title-chars");

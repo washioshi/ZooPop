@@ -1,5 +1,6 @@
 // ============================================================
 //  効果音（音声ファイルを使わず、Web Audio でその場で音を作る）と振動
+//  BGM は music.js
 // ============================================================
 
 const Sound = (() => {
@@ -8,8 +9,20 @@ const Sound = (() => {
   let noiseBuf = null;
   let enabled = true;
 
+  const unlockListeners = [];
+  let hidden = false;
+
+  // アプリを裏にしたら音を止め、戻ったら再開する
+  document.addEventListener("visibilitychange", () => {
+    hidden = document.hidden;
+    if (!ctx) return;
+    if (hidden) ctx.suspend();
+    else ctx.resume();
+  });
+
   // スマホはタップした後でないと音が出せないので、最初のタップで呼ぶ
   function unlock() {
+    const first = !ctx;
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -21,7 +34,8 @@ const Sound = (() => {
       const d = noiseBuf.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state !== "running" && !hidden) ctx.resume();
+    if (first) unlockListeners.forEach((fn) => fn());
   }
 
   function ready() { return enabled && ctx && ctx.state === "running"; }
@@ -68,6 +82,8 @@ const Sound = (() => {
 
   return {
     unlock,
+    get context() { return ctx; },
+    onUnlock(fn) { unlockListeners.push(fn); },
     get enabled() { return enabled; },
     set enabled(v) { enabled = v; },
 
