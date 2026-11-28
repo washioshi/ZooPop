@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>どうぶつポップ</title>
+  <meta name="description" content="どうぶつを3つそろえて消す パズルゲーム">
+  <meta name="theme-color" content="#5fb85a">
+  <!-- ホーム画面に追加したとき用 -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="どうぶつポップ">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- タイトル画面 -->
+    <section id="title" class="screen active">
+      <div class="title-inner">
+        <h1 class="logo"><span class="l1">どうぶつ</span><span class="l2">ポップ</span></h1>
+        <div class="title-chars" id="title-chars"></div>
+        <button class="btn big green" id="btn-start">あそぶ</button>
+        <p class="title-sub">となりと入れかえて 3つそろえよう！</p>
+      </div>
+    </section>
+
+    <!-- ステージマップ -->
+    <section id="map" class="screen">
+      <header class="map-head">
+        <button class="icon-btn" id="btn-map-back" aria-label="タイトルへ">◀</button>
+        <div class="star-total"><span class="star-ico">★</span><span id="star-total">0</span> / 150</div>
+        <button class="icon-btn" id="btn-settings" aria-label="設定">⚙</button>
+      </header>
+      <div class="map-scroll" id="map-scroll">
+        <div class="map-inner" id="map-inner"></div>
+      </div>
+    </section>
+
+    <!-- ゲーム画面 -->
+    <section id="game" class="screen">
+      <header class="hud">
+        <div class="hud-top">
+          <button class="icon-btn" id="btn-pause" aria-label="ポーズ">❚❚</button>
+          <div class="stage-label" id="stage-label">ステージ 1</div>
+          <div class="moves-box" id="moves-box"><small>のこり手数</small><span id="moves">20</span></div>
+        </div>
+        <div class="goals" id="goals"></div>
+        <div class="score-row">
+          <div class="score"><small>スコア</small><span id="score">0</span></div>
+          <div class="star-bar" id="star-bar">
+            <div class="fill" id="star-fill"></div>
+            <span class="mark" id="mark2">★</span>
+            <span class="mark" id="mark3">★</span>
+          </div>
+        </div>
+      </header>
+      <div class="board-wrap">
+        <div class="board-frame">
+          <div id="board"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ポップアップ（ステージ説明・結果・設定など） -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/stages.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
