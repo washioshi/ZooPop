@@ -32,7 +32,8 @@ const StageMap = (() => {
     return a;
   }
 
-  function render() {
+  // unlock: いま開いたばかりのステージ番号（ポンと出てくる演出をする）
+  function render(unlock = null) {
     const inner = $("map-inner");
     inner.innerHTML = "";
     const H = height();
@@ -115,6 +116,10 @@ const StageMap = (() => {
         });
       }
       inner.appendChild(node);
+      if (i === unlock && state === "current") {
+        node.classList.add("unlocking");
+        setTimeout(() => { Sound.unlock(); Haptics.vibe(20); }, 450);
+      }
       if (state === "current") {
         const me = div("me-marker", inner);
         me.style.left = p.x + "%";

@@ -1,6 +1,6 @@
 // オフラインでも遊べるように、ゲームのファイルを端末に保存しておく仕組み（Service Worker）
 // ファイルを更新したら VERSION の数字を上げると、新しいファイルに入れ替わる
-const VERSION = "animal-pop-v2";
+const VERSION = "animal-pop-v4";
 const FILES = [
   "./", "./index.html", "./style.css", "./manifest.webmanifest",
   "./js/config.js", "./js/stages.js", "./js/engine.js", "./js/sound.js", "./js/music.js", "./js/save.js",

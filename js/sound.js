@@ -135,6 +135,14 @@ const Sound = (() => {
     lose() {
       [392, 349, 311, 262].forEach((n, i) => tone(n, 0.3, { type: "triangle", vol: 0.16, at: i * 0.22 }));
     },
+    collect() { tone(1568, 0.07, { type: "sine", vol: 0.07 }); },
+    warn() {
+      tone(988, 0.1, { type: "square", vol: 0.05 });
+      tone(988, 0.14, { type: "square", vol: 0.05, at: 0.16 });
+    },
+    unlock() {
+      [784, 988, 1175, 1568].forEach((n, i) => tone(n, 0.18, { type: "triangle", vol: 0.14, at: i * 0.07 }));
+    },
     star(i) { tone(880 * Math.pow(1.26, i), 0.3, { type: "triangle", vol: 0.2 }); },
   };
 })();

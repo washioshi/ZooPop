@@ -4,7 +4,7 @@
 
 const Save = (() => {
   const KEY = "animal-pop-save-v1";
-  let data = { stars: {}, best: {}, sound: true, vibe: true };
+  let data = { stars: {}, best: {}, sound: true, music: true, vibe: true };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (saved) data = Object.assign(data, saved);
@@ -36,8 +36,10 @@ const Save = (() => {
     },
     get sound() { return data.sound; },
     set sound(v) { data.sound = v; write(); },
+    get music() { return data.music; },
+    set music(v) { data.music = v; write(); },
     get vibe() { return data.vibe; },
     set vibe(v) { data.vibe = v; write(); },
-    reset() { data = { stars: {}, best: {}, sound: data.sound, vibe: data.vibe }; write(); },
+    reset() { data = { stars: {}, best: {}, sound: data.sound, music: data.music, vibe: data.vibe }; write(); },
   };
 })();
